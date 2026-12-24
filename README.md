@@ -5,8 +5,6 @@ Claude keeps the hard parts (planning, code, anything with several steps) and ha
 
 It works with any tool that supports MCP servers, not only Claude Code, so you can pair it with Claude or any frontier model.
 
-From the video: [Ollama + Claude Code: Make Your Limits Last Longer](https://youtu.be/ekC77Npi66M)
-
 ## What is in here
 
 - `local_ai.py` is a 22-line MCP server with one tool, `ask_local`. It sends a prompt to Ollama and returns the answer.
@@ -37,15 +35,16 @@ In another tool, add the same command as a stdio MCP server, and put the instruc
 ## Change the model
 
 Edit `"model": "qwen3.5:9b"` in `local_ai.py`.
-On a laptop with no graphics card, qwen3.5:9b was the best at following instructions, and gemma4:e4b was the fastest.
+Any model that you have pulled in Ollama works. A smaller model answers faster and follows instructions less well.
 Keep `"think": False`, because with thinking on, a small model can take minutes to write a few sentences.
 
 ## Limits
 
 - Ollama must be running on the same computer, at `http://127.0.0.1:11434`.
 - The free model cannot read files. Claude has to pass it the full text.
-- Keep inputs short. A laptop reads about 50 tokens a second, so a 20,000-token web page takes about 7 minutes before the model writes anything.
-- Check its work. In the video, the free model made a mistake in a practice quiz, and Claude caught it.
+- Keep inputs short. On a computer with no graphics card, a long web page can take minutes to read before the model writes anything.
+- Check its work. A small model makes more mistakes than Claude does.
+- There are no automated tests. The server is one file, and you can read all of it in a minute.
 
 ## License
 
